@@ -14,6 +14,7 @@ import com.example.elementtrail.model.Element
 import com.example.elementtrail.model.Mode
 import kotlinx.coroutines.flow.Flow
 import org.json.JSONArray
+import kotlin.math.roundToInt
 
 @Entity(tableName = "elements")
 data class ElementRow(@PrimaryKey val number: Int, val symbol: String, val name: String) {
@@ -39,7 +40,7 @@ data class PreferenceRow(@PrimaryKey val id: Int = 1, val mode: Mode = Mode.SYMB
 
 data class Totals(val answered: Int, val correct: Int) {
     val accuracy: String
-        get() = if (answered == 0) "—" else "${Math.round(100.0 * correct / answered)}%"
+        get() = if (answered == 0) "—" else "${(100.0 * correct / answered).roundToInt()}%"
 }
 
 data class ReviewItem(val answer: String, val targetNumber: Int, val misses: Int)
