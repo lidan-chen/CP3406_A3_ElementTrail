@@ -2,6 +2,10 @@
 
 An Android chemistry practice app for students aged 13–16. Learners connect symbols with element names and use the rule “atomic number increases by one” to predict the next element. The launcher works offline on the first run.
 
+## Explore the code
+
+[Quiz logic](app/src/main/java/com/example/elementtrail/model/QuizEngine.kt) · [PubChem API](app/src/main/java/com/example/elementtrail/data/ElementApi.kt) · [Room database](app/src/main/java/com/example/elementtrail/data/TrailDatabase.kt) · [Automated tests](app/src/test/java/com/example/elementtrail/)
+
 ## Run on a Mac
 
 1. Unzip the project and open the **ElementTrail** directory containing `settings.gradle.kts` in Android Studio.
