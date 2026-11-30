@@ -55,7 +55,7 @@ class StudyRepositoryTest {
 
     @Test fun historyAndDeckSurviveReopenAndOfflineRefresh() = runBlocking {
         val full = (1..36).map { Element(it, "X$it", "Test$it") }
-        val online = StudyRepository(db, ElementSource { full })
+        val online = StudyRepository(db) { full }
         online.refresh()
         online.setMode(Mode.NEIGHBOUR)
         online.ensureTurn()
