@@ -30,7 +30,7 @@ class TrailViewModel(private val repo: StudyRepository) : ViewModel() {
                 notice.value = "36 elements saved for offline practice."
             } catch (e: CancellationException) {
                 throw e
-            } catch (e: Exception) {
+            } catch (_: Exception) {
                 notice.value = "Download unavailable. Your current deck is ready. Try again later."
             } finally {
                 busy.value = false
