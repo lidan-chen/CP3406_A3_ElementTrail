@@ -80,7 +80,7 @@ class TrailUiTest {
     fun tabletNavigationOpensProgressAndSystemBackReturnsHome() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val database = Room.inMemoryDatabaseBuilder(context, TrailDatabase::class.java).build()
-        val repo = StudyRepository(database, ElementSource { error("This test is offline") })
+        val repo = StudyRepository(database) { error("This test is offline") }
         val model = TrailViewModel(repo)
         try {
             ui.setContent { TrailApp(model) }
